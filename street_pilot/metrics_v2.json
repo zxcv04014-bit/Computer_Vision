@@ -1,0 +1,322 @@
+{
+  "training_images": 120,
+  "cities_by_split": {
+    "train": {
+      "seoul": 20,
+      "busan": 20,
+      "tokyo": 21,
+      "osaka": 23,
+      "incheon": 9,
+      "daejeon": 8,
+      "jeonju": 3,
+      "nagoya": 5,
+      "kobe": 11
+    },
+    "test": {
+      "daegu": 12,
+      "kyoto": 12
+    }
+  },
+  "test_by_country": {
+    "japan": {
+      "correct": 10,
+      "total": 12
+    },
+    "korea": {
+      "correct": 11,
+      "total": 12
+    }
+  },
+  "test_correct": 21,
+  "test_total": 24,
+  "predictions": [
+    {
+      "file": "test/korea/daegu_56298269.jpg",
+      "city": "daegu",
+      "title": "File:October Asia Daegu Corea - Master Asia Photography 2012 - panoramio (5).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:October_Asia_Daegu_Corea_-_Master_Asia_Photography_2012_-_panoramio_(5).jpg",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "artist_html": "<a rel=\"nofollow\" class=\"external text\" href=\"https://web.archive.org/web/20161024183403/http://www.panoramio.com/user/7383557?with_photo_id=88131742\">pictures Jettcom</a>",
+      "actual": "korea",
+      "predicted": "korea",
+      "korea_score": 0.8508721590042114
+    },
+    {
+      "file": "test/korea/daegu_121314252.jpg",
+      "city": "daegu",
+      "title": "File:Suseongmot-gil, Daegu on October 27th, 2018.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Suseongmot-gil,_Daegu_on_October_27th,_2018.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "artist_html": "<a href=\"//commons.wikimedia.org/wiki/User:Choi2451\" title=\"User:Choi2451\">Choi2451</a>",
+      "actual": "korea",
+      "predicted": "korea",
+      "korea_score": 0.7897948622703552
+    },
+    {
+      "file": "test/korea/daegu_57315820.jpg",
+      "city": "daegu",
+      "title": "File:Daegu, South Korea. September 2001.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Daegu,_South_Korea._September_2001.jpg",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "artist_html": "<a href=\"//commons.wikimedia.org/wiki/User:Ron_Clausen\" title=\"User:Ron Clausen\">Ron Clausen</a>",
+      "actual": "korea",
+      "predicted": "korea",
+      "korea_score": 0.5550902485847473
+    },
+    {
+      "file": "test/korea/daegu_56298280.jpg",
+      "city": "daegu",
+      "title": "File:October Asia Daegu Corea - Master Asia Photography 2012 - panoramio (8).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:October_Asia_Daegu_Corea_-_Master_Asia_Photography_2012_-_panoramio_(8).jpg",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "artist_html": "<a rel=\"nofollow\" class=\"external text\" href=\"https://web.archive.org/web/20161027074912/http://www.panoramio.com/user/7383557?with_photo_id=88131768\">pictures Jettcom</a>",
+      "actual": "korea",
+      "predicted": "korea",
+      "korea_score": 0.766302227973938
+    },
+    {
+      "file": "test/korea/daegu_156736009.jpg",
+      "city": "daegu",
+      "title": "File:KL-919.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:KL-919.jpg",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist_html": "<a href=\"//commons.wikimedia.org/w/index.php?title=User:Dittwjfsdgkvkdjg&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Dittwjfsdgkvkdjg (page does not exist)\">Dittwjfsdgkvkdjg</a>",
+      "actual": "korea",
+      "predicted": "korea",
+      "korea_score": 0.7247634530067444
+    },
+    {
+      "file": "test/korea/daegu_52559237.jpg",
+      "city": "daegu",
+      "title": "File:Street View (송원학원) Daegu Korea - panoramio.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Street_View_(%EC%86%A1%EC%9B%90%ED%95%99%EC%9B%90)_Daegu_Korea_-_panoramio.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "artist_html": "<a rel=\"nofollow\" class=\"external text\" href=\"https://web.archive.org/web/20161027165326/http://www.panoramio.com/user/2881048?with_photo_id=23523842\">Chanilim714</a>",
+      "actual": "korea",
+      "predicted": "korea",
+      "korea_score": 0.8075651526451111
+    },
+    {
+      "file": "test/korea/daegu_56298275.jpg",
+      "city": "daegu",
+      "title": "File:October Asia Daegu Corea - Master Asia Photography 2012 - panoramio (7).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:October_Asia_Daegu_Corea_-_Master_Asia_Photography_2012_-_panoramio_(7).jpg",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "artist_html": "<a rel=\"nofollow\" class=\"external text\" href=\"https://web.archive.org/web/20161024161446/http://www.panoramio.com/user/7383557?with_photo_id=88131759\">pictures Jettcom</a>",
+      "actual": "korea",
+      "predicted": "korea",
+      "korea_score": 0.9518605470657349
+    },
+    {
+      "file": "test/korea/daegu_4652558.jpg",
+      "city": "daegu",
+      "title": "File:Korea Daegu Street Scene.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Korea_Daegu_Street_Scene.JPG",
+      "license": "CC BY-SA 3.0",
+      "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+      "artist_html": "Martin Pueschel <a href=\"//commons.wikimedia.org/w/index.php?title=User:Eastberliner&amp;action=edit&amp;redlink=1\" class=\"new\" title=\"User:Eastberliner (page does not exist)\">Eastberliner</a>",
+      "actual": "korea",
+      "predicted": "korea",
+      "korea_score": 0.8363956212997437
+    },
+    {
+      "file": "test/korea/daegu_56298245.jpg",
+      "city": "daegu",
+      "title": "File:October Asia Daegu Corea - Master Asia Photography 2012 - panoramio (3).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:October_Asia_Daegu_Corea_-_Master_Asia_Photography_2012_-_panoramio_(3).jpg",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "artist_html": "<a rel=\"nofollow\" class=\"external text\" href=\"https://web.archive.org/web/20161025190226/http://www.panoramio.com/user/7383557?with_photo_id=88131688\">pictures Jettcom</a>",
+      "actual": "korea",
+      "predicted": "korea",
+      "korea_score": 0.7354940176010132
+    },
+    {
+      "file": "test/korea/daegu_10406102.jpg",
+      "city": "daegu",
+      "title": "File:Duryu.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Duryu.jpg",
+      "license": "Public domain",
+      "license_url": "",
+      "artist_html": "<a href=\"//commons.wikimedia.org/wiki/User:Salamander03\" class=\"mw-redirect\" title=\"User:Salamander03\">Salamander</a>",
+      "actual": "korea",
+      "predicted": "japan",
+      "korea_score": 0.2841465473175049
+    },
+    {
+      "file": "test/korea/daegu_52559169.jpg",
+      "city": "daegu",
+      "title": "File:Street View (Lotte Young Plaza) Daegu Korea - panoramio.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Street_View_(Lotte_Young_Plaza)_Daegu_Korea_-_panoramio.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "artist_html": "<a rel=\"nofollow\" class=\"external text\" href=\"https://web.archive.org/web/20161027165616/http://www.panoramio.com/user/2881048?with_photo_id=23523808\">Chanilim714</a>",
+      "actual": "korea",
+      "predicted": "korea",
+      "korea_score": 0.5146394371986389
+    },
+    {
+      "file": "test/korea/daegu_52361013.jpg",
+      "city": "daegu",
+      "title": "File:가든하이츠 은행나무 - panoramio.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:%EA%B0%80%EB%93%A0%ED%95%98%EC%9D%B4%EC%B8%A0_%EC%9D%80%ED%96%89%EB%82%98%EB%AC%B4_-_panoramio.jpg",
+      "license": "CC BY-SA 3.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+      "artist_html": "<a rel=\"nofollow\" class=\"external text\" href=\"https://web.archive.org/web/20161019013156/http://www.panoramio.com/user/2881048?with_photo_id=19375459\">Chanilim714</a>",
+      "actual": "korea",
+      "predicted": "korea",
+      "korea_score": 0.7760957479476929
+    },
+    {
+      "file": "test/japan/kyoto_40957081.jpg",
+      "city": "kyoto",
+      "title": "File:Road near Jishoji Temple 20140318.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Road_near_Jishoji_Temple_20140318.JPG",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist_html": "<a href=\"//commons.wikimedia.org/wiki/User:%E3%81%9D%E3%82%89%E3%81%BF%E3%81%BF\" title=\"User:そらみみ\">そらみみ</a> (Soramimi)",
+      "actual": "japan",
+      "predicted": "korea",
+      "korea_score": 0.9645668268203735
+    },
+    {
+      "file": "test/japan/kyoto_128731863.jpg",
+      "city": "kyoto",
+      "title": "File:Back alley in Kyoto 2009-03-22.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Back_alley_in_Kyoto_2009-03-22.jpg",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "artist_html": "Kzaral",
+      "actual": "japan",
+      "predicted": "japan",
+      "korea_score": 0.4363420903682709
+    },
+    {
+      "file": "test/japan/kyoto_70533115.jpg",
+      "city": "kyoto",
+      "title": "File:Late to School - Kyoto (42221040411).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Late_to_School_-_Kyoto_(42221040411).jpg",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "artist_html": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/83136374@N05\">Ajay Suresh</a> from New York, NY, USA",
+      "actual": "japan",
+      "predicted": "japan",
+      "korea_score": 0.25404301285743713
+    },
+    {
+      "file": "test/japan/kyoto_22722849.jpg",
+      "city": "kyoto",
+      "title": "File:せせらぎ3127.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:%E3%81%9B%E3%81%9B%E3%82%89%E3%81%8E3127.JPG",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0",
+      "artist_html": "<a href=\"https://en.wikipedia.org/wiki/ja:User:Mariemon\" class=\"extiw\" title=\"w:ja:User:Mariemon\">Mariemon</a> at <a href=\"https://en.wikipedia.org/wiki/ja:\" class=\"extiw\" title=\"w:ja:\">Japanese Wikipedia</a>",
+      "actual": "japan",
+      "predicted": "japan",
+      "korea_score": 0.035673145204782486
+    },
+    {
+      "file": "test/japan/kyoto_35725709.jpg",
+      "city": "kyoto",
+      "title": "File:生キャラメル 路上販売中。 (3317897904).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:%E7%94%9F%E3%82%AD%E3%83%A3%E3%83%A9%E3%83%A1%E3%83%AB_%E8%B7%AF%E4%B8%8A%E8%B2%A9%E5%A3%B2%E4%B8%AD%E3%80%82_(3317897904).jpg",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "artist_html": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/47173486@N00\">Ippei Suzuki</a>",
+      "actual": "japan",
+      "predicted": "japan",
+      "korea_score": 0.03509557247161865
+    },
+    {
+      "file": "test/japan/kyoto_57479563.jpg",
+      "city": "kyoto",
+      "title": "File:Kyoto (4180760865).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Kyoto_(4180760865).jpg",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "artist_html": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/30713600@N00\">Martin Abegglen</a> from Bern, Switzerland",
+      "actual": "japan",
+      "predicted": "japan",
+      "korea_score": 0.4281546473503113
+    },
+    {
+      "file": "test/japan/kyoto_57479624.jpg",
+      "city": "kyoto",
+      "title": "File:Kyoto (4181475208).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Kyoto_(4181475208).jpg",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "artist_html": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/30713600@N00\">Martin Abegglen</a> from Bern, Switzerland",
+      "actual": "japan",
+      "predicted": "japan",
+      "korea_score": 0.16984857618808746
+    },
+    {
+      "file": "test/japan/kyoto_178920830.jpg",
+      "city": "kyoto",
+      "title": "File:ラングスター (1601789758).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:%E3%83%A9%E3%83%B3%E3%82%B0%E3%82%B9%E3%82%BF%E3%83%BC_(1601789758).jpg",
+      "license": "CC BY-SA 2.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+      "artist_html": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/28764853@N00\">ketou-daisuki</a> from Kyoto, japansko",
+      "actual": "japan",
+      "predicted": "korea",
+      "korea_score": 0.5603364109992981
+    },
+    {
+      "file": "test/japan/kyoto_11982137.jpg",
+      "city": "kyoto",
+      "title": "File:Torii, Kyoto street - IMG 5705.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:Torii,_Kyoto_street_-_IMG_5705.JPG",
+      "license": "Public domain",
+      "license_url": "",
+      "artist_html": "<a href=\"//commons.wikimedia.org/wiki/User:Daderot\" title=\"User:Daderot\">Daderot</a>",
+      "actual": "japan",
+      "predicted": "japan",
+      "korea_score": 0.3612942695617676
+    },
+    {
+      "file": "test/japan/kyoto_45954530.jpg",
+      "city": "kyoto",
+      "title": "File:重要文化的景観 岡崎(京都)1.JPG",
+      "source": "https://commons.wikimedia.org/wiki/File:%E9%87%8D%E8%A6%81%E6%96%87%E5%8C%96%E7%9A%84%E6%99%AF%E8%A6%B3_%E5%B2%A1%E5%B4%8E(%E4%BA%AC%E9%83%BD)1.JPG",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "artist_html": "<a href=\"//commons.wikimedia.org/wiki/User:Indiana_jo\" title=\"User:Indiana jo\">Indiana jo</a>",
+      "actual": "japan",
+      "predicted": "japan",
+      "korea_score": 0.10046183317899704
+    },
+    {
+      "file": "test/japan/kyoto_61863985.jpg",
+      "city": "kyoto",
+      "title": "File:Kyoto Prefecture, Japan (Unsplash abNHWdcning).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Kyoto_Prefecture,_Japan_(Unsplash_abNHWdcning).jpg",
+      "license": "CC0",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "artist_html": "Matthew Kane <a rel=\"nofollow\" class=\"external text\" href=\"https://unsplash.com/@matthewkane\">matthewkane</a>",
+      "actual": "japan",
+      "predicted": "japan",
+      "korea_score": 0.04934808239340782
+    },
+    {
+      "file": "test/japan/kyoto_110066366.jpg",
+      "city": "kyoto",
+      "title": "File:677a Kyoto 1971 (51367943704).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:677a_Kyoto_1971_(51367943704).jpg",
+      "license": "CC BY 2.0",
+      "license_url": "https://creativecommons.org/licenses/by/2.0",
+      "artist_html": "<a rel=\"nofollow\" class=\"external text\" href=\"https://www.flickr.com/people/193055396@N08\">wilford peloquin</a>",
+      "actual": "japan",
+      "predicted": "japan",
+      "korea_score": 0.011331918649375439
+    }
+  ]
+}
