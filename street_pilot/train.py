@@ -8,6 +8,7 @@ from PIL import Image, ImageOps
 import torch
 from torch import nn
 from torchvision.models import ResNet18_Weights, resnet18
+from torchvision.transforms import functional as TF
 
 ROOT = Path(__file__).resolve().parent
 WEIGHTS = ResNet18_Weights.IMAGENET1K_V1
@@ -38,6 +39,34 @@ class StreetClassifier:
     def predict(self, image):
         scores = self.model(self.transform(image).unsqueeze(0)).softmax(1)[0].tolist()
         return dict(zip(self.countries, scores, strict=True))
+
+    def explain(self, image):
+        """Return class scores and Grad-CAM over the model's input crop."""
+        pixels = self.transform(image).unsqueeze(0).requires_grad_(True)
+        activations = []
+        hook = self.model.layer4.register_forward_hook(
+            lambda _module, _input, output: activations.append(output)
+        )
+        try:
+            logits = self.model(pixels)
+        finally:
+            hook.remove()
+        winner = int(logits.detach().argmax(1)[0])
+        activation = activations[0]
+        gradient = torch.autograd.grad(logits[0, winner], activation)[0]
+        weights = gradient.mean(dim=(2, 3), keepdim=True)
+        heat = (weights * activation).sum(dim=1)[0].relu().detach()
+        span = heat.max() - heat.min()
+        heat = (255 * (heat - heat.min()) / span.clamp_min(1e-8)).to(torch.uint8)
+        mask = Image.frombytes("L", (heat.shape[1], heat.shape[0]), bytes(heat.flatten().tolist()))
+        crop = self.transform.resize_size[0]
+        size = self.transform.crop_size[0]
+        photo = TF.center_crop(TF.resize(image, crop, interpolation=self.transform.interpolation), size)
+        mask = mask.resize(photo.size, Image.Resampling.BILINEAR)
+        colors = ImageOps.colorize(mask, "#2459cc", "#ff5633", mid="#ffd761")
+        overlay = Image.composite(colors, photo, mask.point(lambda value: int(value * .72)))
+        scores = dict(zip(self.countries, logits.detach().softmax(1)[0].tolist(), strict=True))
+        return scores, overlay
 
 
 def train(weights_path, sources_path, checkpoint_path, metrics_path):
