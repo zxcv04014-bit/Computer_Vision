@@ -1,0 +1,7 @@
+{
+ "variant": "+ 해상도 320",
+ "tta": true,
+ "seed": 427,
+ "image_size": 320,
+ "file": "cosine320_resnet18_finetune_427.pt"
+}

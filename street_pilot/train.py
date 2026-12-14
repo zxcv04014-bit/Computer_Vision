@@ -7,8 +7,9 @@ from pathlib import Path
 from PIL import Image, ImageOps
 import torch
 from torch import nn
-from torchvision.models import ResNet18_Weights, resnet18
+from torchvision.models import ResNet18_Weights, resnet18, resnet34, vgg19_bn
 from torchvision.transforms import functional as TF
+from torchvision.transforms._presets import ImageClassification
 
 ROOT = Path(__file__).resolve().parent
 WEIGHTS = ResNet18_Weights.IMAGENET1K_V1
@@ -29,22 +30,47 @@ def image_tensor(path):
 class StreetClassifier:
     def __init__(self, checkpoint_path=BASE_CHECKPOINT):
         checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=True)
-        self.countries = checkpoint["countries"]
-        self.model = resnet18(weights=None, num_classes=len(self.countries))
+        self.countries = tuple(checkpoint["countries"])
+        # Colab checkpoints (colab/01_모델비교.ipynb) record their architecture; older ones are ResNet-18.
+        self.arch = checkpoint.get("arch", "ResNet-18")
+        build = {"ResNet-18": resnet18, "ResNet-34": resnet34, "VGG-19-BN": vgg19_bn}[self.arch]
+        self.model = build(weights=None, num_classes=len(self.countries))
         self.model.load_state_dict(checkpoint["state_dict"])
+        # Grad-CAM reads the last convolutional feature map.
+        self.cam_layer = self.model.features if self.arch.startswith("VGG") else self.model.layer4
         self.model.eval()
-        self.transform = WEIGHTS.transforms()
+        # Input size and test-time augmentation come from colab/03_학습개선.ipynb; defaults = 224px, no TTA.
+        size = checkpoint.get("image_size", 224)
+        self.transform = ImageClassification(crop_size=size, resize_size=round(size / 0.875))
+        self.tta = checkpoint.get("tta", False)
+        # Colab shrank every photo to this short side before training and scoring.
+        self.preload_size = checkpoint.get("preload_size")
+
+    def _batch(self, image):
+        """Center crop, or with TTA the center and four corner crops (no flips)."""
+        image = self._preload(image)
+        if not self.tta:
+            return self.transform(image).unsqueeze(0)
+        t = self.transform
+        resized = TF.resize(image, t.resize_size, interpolation=t.interpolation, antialias=True)
+        crops = TF.five_crop(resized, t.crop_size)
+        return torch.stack([TF.normalize(TF.to_tensor(crop), t.mean, t.std) for crop in crops])
+
+    def _preload(self, image):
+        if self.preload_size is None:
+            return image
+        return TF.resize(image, self.preload_size, antialias=True)
 
     @torch.inference_mode()
     def predict(self, image):
-        scores = self.model(self.transform(image).unsqueeze(0)).softmax(1)[0].tolist()
+        scores = self.model(self._batch(image)).softmax(1).mean(0).tolist()
         return dict(zip(self.countries, scores, strict=True))
 
-    def explain(self, image):
-        """Return class scores and Grad-CAM over the model's input crop."""
-        pixels = self.transform(image).unsqueeze(0).requires_grad_(True)
+    def explain_parts(self, image):
+        """Return class scores, the model's center input crop and its Grad-CAM mask (same size)."""
+        pixels = self.transform(self._preload(image)).unsqueeze(0).requires_grad_(True)
         activations = []
-        hook = self.model.layer4.register_forward_hook(
+        hook = self.cam_layer.register_forward_hook(
             lambda _module, _input, output: activations.append(output)
         )
         try:
@@ -63,9 +89,16 @@ class StreetClassifier:
         size = self.transform.crop_size[0]
         photo = TF.center_crop(TF.resize(image, crop, interpolation=self.transform.interpolation), size)
         mask = mask.resize(photo.size, Image.Resampling.BILINEAR)
+        scores = dict(zip(self.countries, logits.detach().softmax(1)[0].tolist(), strict=True))
+        if self.tta:   # show the same (averaged) scores as predict(); the heat map stays on the center crop
+            scores = self.predict(image)
+        return scores, photo, mask
+
+    def explain(self, image):
+        """Return class scores and Grad-CAM over the model's input crop."""
+        scores, photo, mask = self.explain_parts(image)
         colors = ImageOps.colorize(mask, "#2459cc", "#ff5633", mid="#ffd761")
         overlay = Image.composite(colors, photo, mask.point(lambda value: int(value * .72)))
-        scores = dict(zip(self.countries, logits.detach().softmax(1)[0].tolist(), strict=True))
         return scores, overlay
 
 

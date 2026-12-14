@@ -10,4 +10,4 @@ else
     .venv/bin/python -m pip install -r requirements.txt
     runner=.venv/bin/python
 fi
-exec "$runner" test_photos.py "$@"
+exec "$runner" web_app.py "$@"

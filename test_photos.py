@@ -10,7 +10,7 @@ import torch
 
 from street_pilot.train import COUNTRY_NAMES, StreetClassifier, open_photo
 
-STREET_CHECKPOINT = Path(__file__).resolve().parent / "street_pilot" / "resnet18_street_v2.pt"
+STREET_CHECKPOINT = Path(__file__).resolve().parent / "street_pilot" / "resnet18_street_final.pt"
 BACKGROUND = "#1a2233"
 PANEL = "#232f44"
 IMAGE_BACKGROUND = "#111a2a"
