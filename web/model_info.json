@@ -1,0 +1,116 @@
+{
+ "model": {
+  "name": "ResNet-18 파인튜닝",
+  "pretrained": "ImageNet",
+  "image_size": 320,
+  "resize_size": 366,
+  "tta": true
+ },
+ "train": {
+  "korea": {
+   "total": 754,
+   "online": 740,
+   "own": 14
+  },
+  "japan": {
+   "total": 754,
+   "online": 740,
+   "own": 14
+  }
+ },
+ "test": {
+  "korea": {
+   "total": 114,
+   "online": 100,
+   "own": 14
+  },
+  "japan": {
+   "total": 127,
+   "online": 100,
+   "own": 27
+  }
+ },
+ "accuracy": {
+  "all": {
+   "n": 241,
+   "correct": 193,
+   "acc": 0.8008298755186722
+  },
+  "korea": {
+   "n": 114,
+   "correct": 95,
+   "acc": 0.8333333333333334
+  },
+  "japan": {
+   "n": 127,
+   "correct": 98,
+   "acc": 0.7716535433070866
+  },
+  "online": {
+   "n": 200,
+   "correct": 165,
+   "acc": 0.825
+  },
+  "own": {
+   "n": 41,
+   "correct": 28,
+   "acc": 0.6829268292682927
+  }
+ },
+ "bands": [
+  {
+   "label": "95% 이상",
+   "min": 0.95,
+   "max": 1.0,
+   "n": 78,
+   "correct": 73,
+   "acc": 0.9358974358974359
+  },
+  {
+   "label": "80~95%",
+   "min": 0.8,
+   "max": 0.95,
+   "n": 72,
+   "correct": 62,
+   "acc": 0.8611111111111112
+  },
+  {
+   "label": "65~80%",
+   "min": 0.65,
+   "max": 0.8,
+   "n": 47,
+   "correct": 33,
+   "acc": 0.7021276595744681
+  },
+  {
+   "label": "65% 미만",
+   "min": 0.5,
+   "max": 0.65,
+   "n": 44,
+   "correct": 25,
+   "acc": 0.5681818181818182
+  }
+ ],
+ "steps": [
+  {
+   "label": "실험 1 · 모델 비교",
+   "detail": "ResNet-18 파인튜닝, 학습 327장씩",
+   "acc": 0.668
+  },
+  {
+   "label": "실험 3 · 데이터 2배",
+   "detail": "학습 740장씩",
+   "acc": 0.76
+  },
+  {
+   "label": "실험 4 · 학습 방식",
+   "detail": "320px + 학습률 스케줄 + TTA",
+   "acc": 0.81
+  },
+  {
+   "label": "앱 모델",
+   "detail": "실험 4 승자, 시드 427",
+   "acc": 0.825
+  }
+ ]
+}

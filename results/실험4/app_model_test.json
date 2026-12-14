@@ -1,0 +1,30 @@
+{
+ "online_korea": {
+  "n": 100,
+  "correct": 85,
+  "low_conf": 15,
+  "conf95": 37,
+  "conf95_correct": 37
+ },
+ "online_japan": {
+  "n": 100,
+  "correct": 80,
+  "low_conf": 23,
+  "conf95": 32,
+  "conf95_correct": 29
+ },
+ "own_korea": {
+  "n": 14,
+  "correct": 10,
+  "low_conf": 3,
+  "conf95": 7,
+  "conf95_correct": 6
+ },
+ "own_japan": {
+  "n": 27,
+  "correct": 18,
+  "low_conf": 3,
+  "conf95": 2,
+  "conf95_correct": 1
+ }
+}
